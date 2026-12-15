@@ -86,42 +86,37 @@
       font-weight: bold;
       cursor: pointer;
     }
+    /* నిలువు (Full-Screen Portrait) స్టార్టింగ్ హోమ్ స్క్రీన్ */
     #homeScreen {
-      min-height: calc(100vh - 60px);
-      background: radial-gradient(circle at top, #6E1409 0%, #3A0803 100%);
+      position: relative;
+      min-height: calc(100vh - 58px);
+      background-color: #3A0803;
+      background-image: linear-gradient(to bottom, rgba(40, 5, 2, 0.15) 0%, rgba(40, 5, 2, 0.2) 60%, rgba(30, 4, 1, 0.85) 100%),
+                        url('file_000000002588820a923429175c4a0f21.png');
+      background-size: cover;
+      background-position: center top;
+      background-repeat: no-repeat;
       display: flex;
       flex-direction: column;
-      justify-content: center;
+      justify-content: flex-end;
       align-items: center;
-      padding: 18px 14px 40px 14px;
-    }
-    .cover-frame {
-      width: 100%;
-      max-width: 650px;
-      border-radius: 16px;
-      overflow: hidden;
-      border: 3px solid #E5B94C;
-      box-shadow: 0 10px 28px rgba(0,0,0,0.5);
-      margin-bottom: 18px;
-      background-color: #4A0D06;
-    }
-    .cover-frame img {
-      width: 100%;
-      height: auto;
-      display: block;
+      padding: 20px 14px 36px 14px;
     }
     .launch-card {
       width: 100%;
-      max-width: 650px;
-      background-color: var(--card-bg);
+      max-width: 600px;
+      background-color: rgba(255, 253, 249, 0.96);
       border: 2px solid #E5B94C;
       border-radius: 18px;
-      padding: 18px 16px;
+      padding: 16px 16px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.55);
+    }
+    body.dark-mode .launch-card {
+      background-color: rgba(30, 30, 36, 0.96);
     }
     .launch-info {
       display: flex;
@@ -129,7 +124,7 @@
       gap: 12px;
     }
     .book-icon {
-      font-size: 32px;
+      font-size: 30px;
       background-color: var(--bg-color);
       padding: 10px;
       border-radius: 12px;
@@ -158,6 +153,7 @@
       white-space: nowrap;
       box-shadow: 0 4px 10px rgba(79, 70, 229, 0.35);
     }
+    /* దశకం రీడింగ్ స్క్రీన్ */
     #readingScreen {
       display: none;
       padding-bottom: 40px;
@@ -280,10 +276,8 @@
     </div>
   </div>
 
+  <!-- 1. నిలువు స్టార్టింగ్ ఫోటో & Open కార్డు -->
   <div id="homeScreen">
-    <div class="cover-frame">
-      <img src="file_000000002588820a923429175c4a0f21.png" alt="Sriman Narayaneeyam">
-    </div>
     <div class="launch-card">
       <div class="launch-info">
         <div class="book-icon">📖</div>
@@ -296,6 +290,7 @@
     </div>
   </div>
 
+  <!-- 2. ఒకటవ దశకం పుస్తక పాఠం & ఆడియో -->
   <div id="readingScreen">
     <div class="container">
       <div class="card">
