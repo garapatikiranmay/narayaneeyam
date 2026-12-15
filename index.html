@@ -86,57 +86,65 @@
       font-weight: bold;
       cursor: pointer;
     }
-    /* గురువాయూర్ ఆలయ నిలువు (Portrait) స్టార్టింగ్ హోమ్ స్క్రీన్ */
+    /* ఫోటో కట్ అవ్వకుండా పూర్తిగా కనిపించేలా హోమ్ స్క్రీన్ */
     #homeScreen {
-      position: relative;
       min-height: calc(100vh - 58px);
-      background-color: #3D2414;
-      background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.05) 68%, rgba(30, 15, 5, 0.85) 100%),
-                        url('1797354449565.png');
-      background-size: cover;
-      background-position: center top;
-      background-repeat: no-repeat;
+      background: linear-gradient(to bottom, #4A2B18 0%, #2C160A 100%);
       display: flex;
       flex-direction: column;
-      justify-content: flex-end;
+      justify-content: space-between;
       align-items: center;
-      padding: 20px 14px 32px 14px;
+      padding: 12px 12px 24px 12px;
+    }
+    .hero-img-wrap {
+      width: 100%;
+      max-width: 480px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid #E5B94C;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+    }
+    .hero-img-wrap img {
+      width: 100%;
+      height: auto;
+      display: block;
     }
     .launch-card {
       width: 100%;
-      max-width: 600px;
-      background-color: rgba(255, 253, 249, 0.96);
+      max-width: 480px;
+      margin-top: 14px;
+      background-color: rgba(255, 253, 249, 0.98);
       border: 2px solid #E5B94C;
-      border-radius: 18px;
-      padding: 16px 16px;
+      border-radius: 16px;
+      padding: 14px 16px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.55);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.45);
     }
     body.dark-mode .launch-card {
-      background-color: rgba(30, 30, 36, 0.96);
+      background-color: rgba(30, 30, 36, 0.98);
     }
     .launch-info {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
     .book-icon {
-      font-size: 30px;
+      font-size: 28px;
       background-color: var(--bg-color);
-      padding: 10px;
-      border-radius: 12px;
+      padding: 8px;
+      border-radius: 10px;
       border: 1px solid var(--border-color);
     }
     .launch-title-en {
-      font-size: 19px;
+      font-size: 18px;
       font-weight: bold;
       color: var(--text-color);
     }
     .launch-title-te {
-      font-size: 18px;
+      font-size: 17px;
       font-weight: bold;
       color: var(--accent-color);
       margin-top: 2px;
@@ -276,8 +284,11 @@
     </div>
   </div>
 
-  <!-- 1. గురువాయూర్ ఆలయ స్టార్టింగ్ ఫోటో & Open కార్డు -->
+  <!-- 1. గురువాయూర్ ఆలయ పూర్తి ఫోటో & Open కార్డు -->
   <div id="homeScreen">
+    <div class="hero-img-wrap">
+      <img src="1797354449565.png" alt="శ్రీమన్నారాయణీయం - గురువాయూరప్ప స్వామివారు">
+    </div>
     <div class="launch-card">
       <div class="launch-info">
         <div class="book-icon">📖</div>
