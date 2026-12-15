@@ -1,69 +1,206 @@
-<!DOCTYPE html>
+
+      <!DOCTYPE html>
 <html lang="te">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>శ్రీమన్నారాయణీయం</title>
+  <title>శ్రీమన్నారాయణీయం - ఒకటవ దశకం</title>
   <style>
+    :root {
+      --bg-color: #F4F5F9;
+      --card-bg: #FFFFFF;
+      --text-color: #1A1A1A;
+      --accent-color: #4F46E5;
+      --border-color: #E2E8F0;
+      --sloka-size: 23px;
+    }
+    body.dark-mode {
+      --bg-color: #121212;
+      --card-bg: #1E1E24;
+      --text-color: #F1F5F9;
+      --accent-color: #6366F1;
+      --border-color: #334155;
+    }
     body {
       font-family: 'Noto Sans Telugu', sans-serif;
-      background-color: #FFFDF7;
-      color: #1A1A1A;
+      background-color: var(--bg-color);
+      color: var(--text-color);
       margin: 0;
-      padding: 16px;
-      text-align: center;
+      padding: 0 0 40px 0;
+      transition: background-color 0.2s, color 0.2s;
     }
-    h1 {
-      color: #8B0000;
-      font-size: 28px;
-      margin-bottom: 10px;
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: var(--card-bg);
+      border-bottom: 1px solid var(--border-color);
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
     }
-    .dashakam-title {
-      font-size: 24px;
+    .top-title {
+      font-size: 20px;
       font-weight: bold;
-      color: #004D40;
-      margin: 15px 0;
+    }
+    .top-subtitle {
+      font-size: 14px;
+      color: #64748B;
+    }
+    .controls {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .btn-tool {
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .container {
+      max-width: 650px;
+      margin: 16px auto;
+      padding: 0 14px;
+    }
+    .card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .tag {
+      color: var(--accent-color);
+      font-size: 14px;
+      font-weight: bold;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+    .main-heading {
+      font-size: 26px;
+      font-weight: bold;
+      margin: 0 0 6px 0;
+    }
+    .sub-heading {
+      font-size: 20px;
+      color: var(--accent-color);
+      font-weight: bold;
+      margin-bottom: 16px;
+    }
+    .play-btn {
+      width: 100%;
+      background-color: var(--accent-color);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 20px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-bottom: 12px;
     }
     audio {
       width: 100%;
-      max-width: 500px;
-      margin: 15px 0;
+      margin-top: 4px;
     }
-    .sloka-box {
-      background: #FFFFFF;
-      border: 2px solid #E0C097;
-      border-radius: 12px;
-      padding: 20px;
-      max-width: 650px;
-      margin: 15px auto;
-      text-align: left;
-      font-size: 23px;
-      line-height: 1.8;
+    .sloka-badge {
+      display: inline-block;
+      background-color: var(--bg-color);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 15px;
       font-weight: bold;
+      margin-bottom: 12px;
+      border: 1px solid var(--border-color);
+    }
+    .sloka-text {
+      font-size: var(--sloka-size);
+      line-height: 1.85;
+      font-weight: bold;
+      margin: 0;
     }
   </style>
 </head>
 <body>
 
-  <h1>శ్రీమన్నారాయణీయం</h1>
-  <div class="dashakam-title">1వ దశకం - భగవత్స్వరూప వర్ణన</div>
-
-  <audio id="player" controls autoplay>
-    <source src="Dasaka 1.m4a" type="audio/mp4">
-    మీ బ్రౌజర్ ఆడియోకు సపోర్ట్ చేయడం లేదు.
-  </audio>
-
-  <div class="sloka-box">
-    <p>1. సాంద్రానందావబోధాత్మకమనుపమితం కాలదేశావధిభ్యాం<br>
-    నిర్ముక్తం నిత్యముక్తం నిగమశతసహస్రేణ నిర్భాస్యమానమ్ |<br>
-    అస్పష్టం దృష్టమాత్రే పునరురుపురుషార్థాత్మకం బ్రహ్మ తత్త్వం<br>
-    తత్తావద్భాతి సాక్షాద్గురుపవనపురే హంత భాగ్యం జనానామ్ ||</p>
-
-    <p>2. ఏవం దుర్లభ్యవస్తున్యపి సులభతయా హస్తలబ్ధే యదన్యత్<br>
-    తన్వా వాచా ధీయా వా భజతి బత జనః క్షుద్రతైవ స్ఫుటేయమ్ |<br>
-    ఏతే తావద్వయం తు స్థిరతరమనసా విశ్వపీడాపహత్యై<br>
-    నిశ్శేషాత్మానమేనం గురుపవనపురాధీశమేవాశ్రయామః ||</p>
+  <div class="top-bar">
+    <div>
+      <div class="top-title">ఒకటవ దశకం</div>
+      <div class="top-subtitle">శ్రీమన్నారాయణీయం</div>
+    </div>
+    <div class="controls">
+      <button class="btn-tool" onclick="changeSize(-2)">A-</button>
+      <button class="btn-tool" onclick="changeSize(2)">A+</button>
+      <button class="btn-tool" onclick="toggleDark()">🌙</button>
+    </div>
   </div>
+
+  <div class="container">
+    <div class="card">
+      <div class="tag">DASAKAM 1</div>
+      <h1 class="main-heading">ఒకటవ దశకం</h1>
+      <div class="sub-heading">భగవత్స్వరూప వర్ణన</div>
+      <button class="play-btn" id="mainPlayBtn" onclick="toggleAudio()">▶ Play Dasakam 1 Audio</button>
+      <audio id="player" controls autoplay>
+        <source src="Dasaka 1.m4a" type="audio/mp4">
+        మీ బ్రౌజర్ ఆడియోకు సపోర్ట్ చేయడం లేదు.
+      </audio>
+    </div>
+
+    <div class="card">
+      <div class="sloka-badge">శ్లోకం 1</div>
+      <p class="sloka-text">
+        సాంద్రానందావబోధాత్మకమనుపమితం కాలదేశావధిభ్యాం<br>
+        నిర్ముక్తం నిత్యముక్తం నిగమశతసహస్రేణ నిర్భాస్యమానమ్ |<br>
+        అస్పష్టం దృష్టమాత్రే పునరురుపురుషార్థాత్మకం బ్రహ్మ తత్త్వం<br>
+        తత్తావద్భాతి సాక్షాద్గురుపవనపురే హంత భాగ్యం జనానామ్ || 1 ||
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="sloka-badge">శ్లోకం 2</div>
+      <p class="sloka-text">
+        ఏవం దుర్లభ్యవస్తున్యపి సులభతయా హస్తలబ్ధే యదన్యత్<br>
+        తన్వా వాచా ధియా వా భజతి బత జనః క్షుద్రతైవ స్ఫుటేయమ్ |<br>
+        ఏతే తావద్వయం తు స్థిరతరమనసా విశ్వపీడాపహత్యై<br>
+        నిశ్శేషాత్మానమేనం గురుపవనపురాధీశమేవాశ్రయామః || 2 ||
+      </p>
+    </div>
+  </div>
+
+  <script>
+    let currentSize = 23;
+    const player = document.getElementById('player');
+    const playBtn = document.getElementById('mainPlayBtn');
+
+    function changeSize(delta) {
+      currentSize = Math.min(34, Math.max(18, currentSize + delta));
+      document.documentElement.style.setProperty('--sloka-size', currentSize + 'px');
+    }
+
+    function toggleDark() {
+      document.body.classList.toggle('dark-mode');
+    }
+
+    function toggleAudio() {
+      if (player.paused) {
+        player.play();
+      } else {
+        player.pause();
+      }
+    }
+
+    player.onplay = () => { playBtn.textContent = '⏸ Pause Dasakam 1 Audio'; };
+    player.onpause = () => { playBtn.textContent = '▶ Play Dasakam 1 Audio'; };
+  </script>
 
 </body>
 </html>
