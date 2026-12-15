@@ -41,7 +41,7 @@
       z-index: 100;
       background-color: var(--card-bg);
       border-bottom: 1px solid var(--border-color);
-      padding: 10px 14px;
+      padding: 8px 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -86,42 +86,50 @@
       font-weight: bold;
       cursor: pointer;
     }
-    /* ఫోటో కట్ అవ్వకుండా పూర్తిగా కనిపించేలా హోమ్ స్క్రీన్ */
+    /* ఫోటో మరియు Open బటన్ రెండూ స్క్రోల్ లేకుండా ఒకే స్క్రీన్‌లో సరిపోయేలా */
     #homeScreen {
-      min-height: calc(100vh - 58px);
+      height: calc(100vh - 54px);
+      height: calc(100dvh - 54px);
       background: linear-gradient(to bottom, #4A2B18 0%, #2C160A 100%);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       align-items: center;
-      padding: 12px 12px 24px 12px;
+      padding: 8px 12px 12px 12px;
+      gap: 8px;
+      overflow: hidden;
     }
     .hero-img-wrap {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
       width: 100%;
-      max-width: 480px;
-      border-radius: 14px;
-      overflow: hidden;
-      border: 2px solid #E5B94C;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.5);
     }
     .hero-img-wrap img {
-      width: 100%;
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
       height: auto;
-      display: block;
+      object-fit: contain;
+      border-radius: 14px;
+      border: 2px solid #E5B94C;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.55);
     }
     .launch-card {
+      flex-shrink: 0;
       width: 100%;
-      max-width: 480px;
-      margin-top: 14px;
+      max-width: 440px;
       background-color: rgba(255, 253, 249, 0.98);
       border: 2px solid #E5B94C;
       border-radius: 16px;
-      padding: 14px 16px;
+      padding: 10px 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+      gap: 10px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.45);
     }
     body.dark-mode .launch-card {
       background-color: rgba(30, 30, 36, 0.98);
@@ -132,30 +140,30 @@
       gap: 10px;
     }
     .book-icon {
-      font-size: 28px;
+      font-size: 24px;
       background-color: var(--bg-color);
-      padding: 8px;
+      padding: 7px;
       border-radius: 10px;
       border: 1px solid var(--border-color);
     }
     .launch-title-en {
-      font-size: 18px;
+      font-size: 17px;
       font-weight: bold;
       color: var(--text-color);
     }
     .launch-title-te {
-      font-size: 17px;
+      font-size: 15px;
       font-weight: bold;
       color: var(--accent-color);
-      margin-top: 2px;
+      margin-top: 1px;
     }
     .open-btn {
       background-color: var(--btn-bg);
       color: #FFFFFF;
       border: none;
       border-radius: 12px;
-      padding: 12px 22px;
-      font-size: 18px;
+      padding: 10px 20px;
+      font-size: 17px;
       font-weight: bold;
       cursor: pointer;
       white-space: nowrap;
@@ -284,7 +292,7 @@
     </div>
   </div>
 
-  <!-- 1. గురువాయూర్ ఆలయ పూర్తి ఫోటో & Open కార్డు -->
+  <!-- 1. గురువాయూర్ ఆలయ పూర్తి ఫోటో & Open కార్డు (ఒకే స్క్రీన్‌లో) -->
   <div id="homeScreen">
     <div class="hero-img-wrap">
       <img src="1797354449565.png" alt="శ్రీమన్నారాయణీయం - గురువాయూరప్ప స్వామివారు">
