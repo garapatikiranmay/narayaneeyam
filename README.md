@@ -86,7 +86,6 @@
       font-weight: bold;
       cursor: pointer;
     }
-    /* 1. హోమ్ స్క్రీన్ */
     #homeScreen {
       height: calc(100vh - 54px);
       height: calc(100dvh - 54px);
@@ -130,6 +129,7 @@
       align-items: center;
       gap: 10px;
       box-shadow: 0 6px 20px rgba(0,0,0,0.45);
+      cursor: pointer;
     }
     body.dark-mode .launch-card {
       background-color: rgba(30, 30, 36, 0.98);
@@ -169,7 +169,6 @@
       white-space: nowrap;
       box-shadow: 0 4px 10px rgba(79, 70, 229, 0.35);
     }
-    /* 2. దశకాల జాబితా (Index Screen) */
     #indexScreen {
       display: none;
       padding: 16px 12px 40px 12px;
@@ -222,7 +221,6 @@
       font-weight: bold;
       white-space: nowrap;
     }
-    /* 3. దశకం రీడింగ్ స్క్రీన్ */
     .reading-screen {
       display: none;
       padding-bottom: 40px;
@@ -355,25 +353,24 @@
 
   <div class="top-bar">
     <div class="top-left">
-      <button class="back-btn" id="backBtn" onclick="handleBack()" style="display:none;">← వెనుకకు</button>
+      <button type="button" class="back-btn" id="backBtn" style="display:none;" onclick="handleBack()">← వెనుకకు</button>
       <div>
         <div class="top-title">శ్రీమన్నారాయణీయం</div>
         <div class="top-subtitle" id="topSub">మేల్పత్తూర్ నారాయణ భట్టాద్రి</div>
       </div>
     </div>
     <div class="controls">
-      <button class="btn-tool" id="sizeMinus" onclick="changeSize(-1.5)" style="display:none;">A-</button>
-      <button class="btn-tool" id="sizePlus" onclick="changeSize(1.5)" style="display:none;">A+</button>
-      <button class="btn-tool" onclick="toggleDark()">🌙</button>
+      <button type="button" class="btn-tool" id="sizeMinus" style="display:none;" onclick="changeSize(-1.5)">A-</button>
+      <button type="button" class="btn-tool" id="sizePlus" style="display:none;" onclick="changeSize(1.5)">A+</button>
+      <button type="button" class="btn-tool" id="darkBtn" onclick="toggleDark()">🌙</button>
     </div>
   </div>
 
-  <!-- 1. హోమ్ స్క్రీన్ -->
   <div id="homeScreen">
     <div class="hero-img-wrap">
       <img src="1797354449565.png" alt="శ్రీమన్నారాయణీయం - గురువాయూరప్ప స్వామివారు">
     </div>
-    <div class="launch-card">
+    <div class="launch-card" onclick="openIndex()">
       <div class="launch-info">
         <div class="book-icon">📖</div>
         <div>
@@ -381,15 +378,14 @@
           <div class="launch-title-te">నారాయణీయం (100 దశకాలు)</div>
         </div>
       </div>
-      <button class="open-btn" onclick="openIndex()">Open</button>
+      <button type="button" class="open-btn" id="openIndexBtn" onclick="event.stopPropagation(); openIndex();">Open</button>
     </div>
   </div>
 
-  <!-- 2. దశకాల జాబితా స్క్రీన్ -->
   <div id="indexScreen">
     <div class="index-header">ప్రథమస్కంధ పరిచ్ఛేదః — దశకాల జాబితా</div>
 
-    <div class="dasakam-item" onclick="openDasakam(1)">
+    <div class="dasakam-item" id="openD1" onclick="openDasakam(1)">
       <div>
         <div class="dasakam-num">దశకం 1 • ప్రథమదశకమ్</div>
         <div class="dasakam-name">భగవతః స్వరూపం మాహాత్మ్యం</div>
@@ -398,7 +394,7 @@
       <div class="read-pill">చదవండి ▶</div>
     </div>
 
-    <div class="dasakam-item" onclick="openDasakam(2)">
+    <div class="dasakam-item" id="openD2" onclick="openDasakam(2)">
       <div>
         <div class="dasakam-num">దశకం 2 • ద్వితీయదశకమ్</div>
         <div class="dasakam-name">రూపమాధుర్యమ్, భక్తిమహత్త్వం</div>
@@ -408,24 +404,22 @@
     </div>
   </div>
 
-  <!-- 3A. ఒకటవ దశకం రీడింగ్ స్క్రీన్ -->
   <div id="dasakam1Screen" class="reading-screen">
     <div class="container">
       <div class="card">
         <div class="skandha-tag">ప్రథమస్కంధ పరిచ్ఛేదః</div>
         <h1 class="main-heading">1. అథ ప్రథమదశకమ్ – భగవతః స్వరూపం మాహాత్మ్యం</h1>
         <div class="chandas-heading">(ఛందః – స్రగ్ధరా)</div>
-        <button class="play-btn" id="mainPlayBtn-1" onclick="toggleFullAudio(1)">▶ పూర్తి దశకం వినండి</button>
+        <button type="button" class="play-btn" id="mainPlayBtn-1" onclick="toggleFullAudio(1)">▶ పూర్తి దశకం వినండి</button>
         <audio id="player-1" controls>
           <source src="Dasaka 1.m4a" type="audio/mp4">
-          మీ బ్రౌజర్ ఆడియోకు సపోర్ట్ చేయడం లేదు.
         </audio>
       </div>
 
       <div class="card">
         <div class="sloka-header">
           <span class="sloka-badge">శ్లోకం 1</span>
-          <button class="sloka-play-btn" id="btn-1-1" onclick="playSloka(1, 1)">▶ Play</button>
+          <button type="button" class="sloka-play-btn" id="btn-1-1" onclick="playSloka(1, 1)">▶ Play</button>
         </div>
         <div class="sloka-book">
           <span class="pada">సాంద్రానందావబోధాత్మకమనుపమితం కాలదేశావధిభ్యాం</span>
@@ -439,7 +433,7 @@
       <div class="card">
         <div class="sloka-header">
           <span class="sloka-badge">శ్లోకం 2</span>
-          <button class="sloka-play-btn" id="btn-1-2" onclick="playSloka(1, 2)">▶ Play</button>
+          <button type="button" class="sloka-play-btn" id="btn-1-2" onclick="playSloka(1, 2)">▶ Play</button>
         </div>
         <div class="sloka-book">
           <span class="pada">ఏవం దుర్లభ్యవస్తున్యపి సులభతయా హస్తలబ్ధే యదన్యత్</span>
@@ -453,7 +447,7 @@
       <div class="card">
         <div class="sloka-header">
           <span class="sloka-badge">శ్లోకం 3</span>
-          <button class="sloka-play-btn" id="btn-1-3" onclick="playSloka(1, 3)">▶ Play</button>
+          <button type="button" class="sloka-play-btn" id="btn-1-3" onclick="playSloka(1, 3)">▶ Play</button>
         </div>
         <div class="sloka-book">
           <span class="pada">సత్త్వం యత్తత్పరాభ్యామ్ అపరికలనతో నిర్మలం తేన తావత్</span>
@@ -467,7 +461,7 @@
       <div class="card">
         <div class="sloka-header">
           <span class="sloka-badge">శ్లోకం 4</span>
-          <button class="sloka-play-btn" id="btn-1-4" onclick="playSloka(1, 4)">▶ Play</button>
+          <button type="button" class="sloka-play-btn" id="btn-1-4" onclick="playSloka(1, 4)">▶ Play</button>
         </div>
         <div class="sloka-book">
           <span class="pada">నిష్కంపే నిత్యపూర్ణే నిరవధిపరమానందపీయూషరూపే</span>
@@ -481,7 +475,7 @@
       <div class="card">
         <div class="sloka-header">
           <span class="sloka-badge">శ్లోకం 5</span>
-          <button class="sloka-play-btn" id="btn-1-5" onclick="playSloka(1, 5)">▶ Play</button>
+          <button type="button" class="sloka-play-btn" id="btn-1-5" onclick="playSloka(1, 5)">▶ Play</button>
         </div>
         <div class="sloka-book">
           <span class="pada">నిర్-వ్యాపారోఽపి నిష్కారణమజ! భజసే యత్-క్రియామీక్షణాఖ్యాం</span>
@@ -495,7 +489,7 @@
       <div class="card">
         <div class="sloka-header">
           <span class="sloka-badge">శ్లోకం 6</span>
-          <button class="sloka-play-btn" id="btn-1-6" onclick="playSloka(1, 6)">▶ Play</button>
+          <button type="button" class="sloka-play-btn" id="btn-1-6" onclick="playSloka(1, 6)">▶ Play</button>
         </div>
         <div class="sloka-book">
           <span class="pada">తత్తే ప్రత్యగ్ర ధారాధర లలిత కలాయావలీ కేలికారం</span>
@@ -509,7 +503,7 @@
       <div class="card">
         <div class="sloka-header">
           <span class="sloka-badge">శ్లోకం 7</span>
-          <button class="sloka-play-btn" id="btn-1-7" onclick="playSloka(1, 7)">▶ Play</button>
+          <button type="button" class="sloka-play-btn" id="btn-1-7" onclick="playSloka(1, 7)">▶ Play</button>
         </div>
         <div class="sloka-book">
           <span class="pada">కష్టా తే సృష్టిచేష్టా బహుతరభవఖేదావహా జీవభాజామ్</span>
@@ -523,7 +517,7 @@
       <div class="card">
         <div class="sloka-header">
           <span class="sloka-badge">శ్లోకం 8</span>
-          <button class="sloka-play-btn" id="btn-1-8" onclick="playSloka(1, 8)">▶ Play</button>
+          <button type="button" class="sloka-play-btn" id="btn-1-8" onclick="playSloka(1, 8)">▶ Play</button>
         </div>
         <div class="sloka-book">
           <span class="pada">నమ్రాణాం సన్నిధత్తే సతతమపి పురస్తైరనభ్యర్థితానపి</span>
@@ -537,7 +531,7 @@
       <div class="card">
         <div class="sloka-header">
           <span class="sloka-badge">శ్లోకం 9</span>
-          <button class="sloka-play-btn" id="btn-1-9" onclick="playSloka(1, 9)">▶ Play</button>
+          <button type="button" class="sloka-play-btn" id="btn-1-9" onclick="playSloka(1, 9)">▶ Play</button>
         </div>
         <div class="sloka-book">
           <span class="pada">కారుణ్యాత్కామమన్యం దదతి ఖలు పరే స్వాత్మదస్త్వం విశేషాత్</span>
@@ -551,7 +545,7 @@
       <div class="card">
         <div class="sloka-header">
           <span class="sloka-badge">శ్లోకం 10</span>
-          <button class="sloka-play-btn" id="btn-1-10" onclick="playSloka(1, 10)">▶ Play</button>
+          <button type="button" class="sloka-play-btn" id="btn-1-10" onclick="playSloka(1, 10)">▶ Play</button>
         </div>
         <div class="sloka-book">
           <span class="pada">ఐశ్వర్యం శంకరాదీశ్వరవినియమనం విశ్వతేజోహరాణాం</span>
@@ -567,23 +561,21 @@
       </div>
 
       <div class="nav-bottom">
-        <button onclick="openIndex()">☰ దశకాల జాబితా</button>
-        <button onclick="openDasakam(2)">2వ దశకం →</button>
+        <button type="button" id="d1ToIndex" onclick="openIndex()">☰ దశకాల జాబితా</button>
+        <button type="button" id="d1ToD2" onclick="openDasakam(2)">2వ దశకం →</button>
       </div>
     </div>
   </div>
 
-  <!-- 3B. రెండవ దశకం రీడింగ్ స్క్రీన్ (ప్రతి శ్లోకానికి ప్రత్యేక ఆడియో D2(1s).m4a .. D2(10s).m4a) -->
   <div id="dasakam2Screen" class="reading-screen">
     <div class="container">
       <div class="card">
         <div class="skandha-tag">ప్రథమస్కంధ పరిచ్ఛేదః</div>
         <h1 class="main-heading">2. అథ ద్వితీయదశకమ్ – రూపమాధుర్యమ్, భక్తిమహత్త్వం</h1>
         <div class="chandas-heading">(ఛందః – శార్దూల విక్రీడితా)</div>
-        <button class="play-btn" id="mainPlayBtn-2" onclick="toggleFullAudio(2)">▶ వరుసగా 1 నుండి 10 శ్లోకాలు వినండి</button>
+        <button type="button" class="play-btn" id="mainPlayBtn-2" onclick="toggleFullAudio(2)">▶ వరుసగా 1 నుండి 10 శ్లోకాలు వినండి</button>
         <audio id="player-2" controls>
           <source src="D2.m4a" type="audio/mp4">
-          మీ బ్రౌజర్ ఆడియోకు సపోర్ట్ చేయడం లేదు.
         </audio>
         <audio id="slokaAudio-2" style="display:none;"></audio>
       </div>
@@ -591,7 +583,7 @@
       <div class="card">
         <div class="sloka-header">
           <span class="sloka-badge">శ్లోకం 1</span>
-          <button class="sloka-play-btn" id="btn-2-1" onclick="playSloka(2, 1)">▶ Play</button>
+          <button type="button" class="sloka-play-btn" id="btn-2-1" onclick="playSloka(2, 1)">▶ Play</button>
         </div>
         <div class="sloka-book">
           <span class="pada">సూర్యస్పర్ధికిరీటమూర్ధ్వతిలక ప్రోద్భాసిఫాలాంతరం</span>
@@ -605,4 +597,4 @@
       <div class="card">
         <div class="sloka-header">
           <span class="sloka-badge">శ్లోకం 2</span>
-          <button class="sloka-play-bt
+          <butt
