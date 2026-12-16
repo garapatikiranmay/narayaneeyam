@@ -573,18 +573,19 @@
     </div>
   </div>
 
-  <!-- 3B. రెండవ దశకం రీడింగ్ స్క్రీన్ -->
+  <!-- 3B. రెండవ దశకం రీడింగ్ స్క్రీన్ (ప్రతి శ్లోకానికి ప్రత్యేక ఆడియో D2(1s).m4a .. D2(10s).m4a) -->
   <div id="dasakam2Screen" class="reading-screen">
     <div class="container">
       <div class="card">
-        <div class="skandha-tag"> ప్రథమస్కంద పరిచ్ఛేదః</div>
+        <div class="skandha-tag">ప్రథమస్కంధ పరిచ్ఛేదః</div>
         <h1 class="main-heading">2. అథ ద్వితీయదశకమ్ – రూపమాధుర్యమ్, భక్తిమహత్త్వం</h1>
         <div class="chandas-heading">(ఛందః – శార్దూల విక్రీడితా)</div>
-        <button class="play-btn" id="mainPlayBtn-2" onclick="toggleFullAudio(2)">▶ పూర్తి దశకం వినండి</button>
+        <button class="play-btn" id="mainPlayBtn-2" onclick="toggleFullAudio(2)">▶ వరుసగా 1 నుండి 10 శ్లోకాలు వినండి</button>
         <audio id="player-2" controls>
           <source src="D2.m4a" type="audio/mp4">
           మీ బ్రౌజర్ ఆడియోకు సపోర్ట్ చేయడం లేదు.
         </audio>
+        <audio id="slokaAudio-2" style="display:none;"></audio>
       </div>
 
       <div class="card">
@@ -604,7 +605,4 @@
       <div class="card">
         <div class="sloka-header">
           <span class="sloka-badge">శ్లోకం 2</span>
-          <button class="sloka-play-btn" id="btn-2-2" onclick="playSloka(2, 2)">▶ Play</button>
-        </div>
-        <div class="sloka-book">
-          <span class="pada">కేయూ
+          <button class="sloka-play-bt
