@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="te">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>శ్రీమన్నారాయణీయం - Sriman Narayaneeyam</title>
   <style>
     :root {
@@ -13,8 +13,9 @@
       --sub-accent: #1B5E20;
       --btn-bg: #4F46E5;
       --border-color: #E2D5C1;
-      --sloka-size: 18px;
+      --sloka-size: 19px;
     }
+
     body.dark-mode {
       --bg-color: #121212;
       --card-bg: #1E1E24;
@@ -24,9 +25,11 @@
       --btn-bg: #6366F1;
       --border-color: #334155;
     }
+
     * {
       box-sizing: border-box;
     }
+
     body {
       font-family: 'Noto Sans Telugu', sans-serif;
       background-color: var(--bg-color);
@@ -35,6 +38,7 @@
       padding: 0;
       transition: background-color 0.2s, color 0.2s;
     }
+
     .top-bar {
       position: sticky;
       top: 0;
@@ -45,13 +49,15 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
     }
+
     .top-left {
       display: flex;
       align-items: center;
       gap: 8px;
     }
+
     .back-btn {
       background-color: var(--bg-color);
       color: var(--accent-color);
@@ -62,20 +68,24 @@
       font-weight: bold;
       cursor: pointer;
     }
+
     .top-title {
       font-size: 18px;
       font-weight: bold;
       color: var(--accent-color);
     }
+
     .top-subtitle {
       font-size: 12px;
       opacity: 0.85;
     }
+
     .controls {
       display: flex;
       gap: 6px;
       align-items: center;
     }
+
     .btn-tool {
       background-color: var(--bg-color);
       color: var(--text-color);
@@ -86,18 +96,18 @@
       font-weight: bold;
       cursor: pointer;
     }
+
     #homeScreen {
-      height: calc(100vh - 54px);
-      height: calc(100dvh - 54px);
+      min-height: calc(100dvh - 54px);
       background: linear-gradient(to bottom, #4A2B18 0%, #2C160A 100%);
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
+      justify-content: center;
       align-items: center;
-      padding: 8px 12px 12px 12px;
-      gap: 8px;
-      overflow: hidden;
+      gap: 14px;
+      padding: 16px;
     }
+
     .hero-img-wrap {
       flex: 1;
       min-height: 0;
@@ -106,495 +116,617 @@
       align-items: center;
       width: 100%;
     }
+
     .hero-img-wrap img {
       max-width: 100%;
-      max-height: 100%;
+      max-height: 68dvh;
       width: auto;
       height: auto;
       object-fit: contain;
       border-radius: 14px;
       border: 2px solid #E5B94C;
-      box-shadow: 0 6px 20px rgba(0,0,0,0.55);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55);
     }
+
     .launch-card {
-      flex-shrink: 0;
       width: 100%;
       max-width: 440px;
-      background-color: rgba(255, 253, 249, 0.98);
+      background: rgba(255, 253, 249, 0.98);
       border: 2px solid #E5B94C;
       border-radius: 16px;
-      padding: 10px 14px;
+      padding: 14px 16px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      box-shadow: 0 6px 20px rgba(0,0,0,0.45);
-      cursor: pointer;
+      gap: 12px;
+      color: #1A1A1A;
     }
-    body.dark-mode .launch-card {
-      background-color: rgba(30, 30, 36, 0.98);
-    }
-    .launch-info {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .book-icon {
-      font-size: 24px;
-      background-color: var(--bg-color);
-      padding: 7px;
-      border-radius: 10px;
-      border: 1px solid var(--border-color);
-    }
-    .launch-title-en {
-      font-size: 17px;
+
+    .launch-title {
+      font-size: 20px;
       font-weight: bold;
-      color: var(--text-color);
+      color: #8B0000;
     }
-    .launch-title-te {
-      font-size: 15px;
-      font-weight: bold;
-      color: var(--accent-color);
-      margin-top: 1px;
+
+    .launch-sub {
+      font-size: 13px;
+      color: #333333;
+      margin-top: 2px;
     }
+
     .open-btn {
       background-color: var(--btn-bg);
       color: #FFFFFF;
       border: none;
-      border-radius: 12px;
-      padding: 10px 20px;
-      font-size: 17px;
+      border-radius: 10px;
+      padding: 10px 18px;
+      font-size: 16px;
       font-weight: bold;
       cursor: pointer;
       white-space: nowrap;
-      box-shadow: 0 4px 10px rgba(79, 70, 229, 0.35);
     }
-    #indexScreen {
-      display: none;
-      padding: 16px 12px 40px 12px;
-      max-width: 680px;
+
+    .container {
+      max-width: 720px;
       margin: 0 auto;
+      padding: 16px;
+      display: none;
     }
-    .index-header {
-      text-align: center;
-      font-size: 20px;
-      font-weight: bold;
-      color: var(--accent-color);
-      margin-bottom: 14px;
+
+    .dasakam-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 8px;
     }
+
     .dasakam-item {
       background-color: var(--card-bg);
       border: 1px solid var(--border-color);
-      border-left: 5px solid var(--accent-color);
       border-radius: 12px;
-      padding: 14px 16px;
-      margin-bottom: 12px;
+      padding: 16px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
       cursor: pointer;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
     }
-    .dasakam-num {
+
+    .dasakam-item-title {
+      font-size: 19px;
+      font-weight: bold;
+      color: var(--accent-color);
+    }
+
+    .dasakam-item-sub {
       font-size: 14px;
-      font-weight: bold;
       color: var(--sub-accent);
-      margin-bottom: 3px;
+      margin-top: 4px;
+      font-weight: 600;
     }
-    .dasakam-name {
-      font-size: 18px;
-      font-weight: bold;
-      color: var(--text-color);
-    }
-    .dasakam-chandas {
-      font-size: 13px;
-      opacity: 0.8;
-      margin-top: 3px;
-    }
-    .read-pill {
-      background-color: var(--btn-bg);
-      color: #FFFFFF;
-      padding: 8px 14px;
-      border-radius: 10px;
-      font-size: 15px;
-      font-weight: bold;
-      white-space: nowrap;
-    }
-    .reading-screen {
-      display: none;
-      padding-bottom: 40px;
-    }
-    .container {
-      max-width: 720px;
-      margin: 14px auto;
-      padding: 0 10px;
-    }
-    .card {
-      background-color: var(--card-bg);
-      border: 1px solid var(--border-color);
-      border-radius: 14px;
-      padding: 16px 14px;
-      margin-bottom: 14px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
-      width: 100%;
-    }
-    .skandha-tag {
-      color: var(--sub-accent);
-      font-size: 15px;
-      font-weight: bold;
-      text-align: center;
-      margin-bottom: 6px;
-    }
-    .main-heading {
+
+    .dasakam-arrow {
       font-size: 20px;
       font-weight: bold;
       color: var(--accent-color);
-      text-align: center;
-      margin: 0 0 4px 0;
     }
-    .chandas-heading {
-      font-size: 16px;
+
+    .header-card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 18px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    .dasakam-title {
+      font-size: 22px;
+      font-weight: bold;
+      color: var(--accent-color);
+      margin: 0 0 6px 0;
+    }
+
+    .dasakam-subtitle {
+      font-size: 15px;
       color: var(--sub-accent);
-      font-weight: bold;
-      text-align: center;
-      margin-bottom: 14px;
+      margin: 0;
+      font-weight: 600;
     }
-    .play-btn {
-      width: 100%;
-      background-color: var(--btn-bg);
-      color: #FFFFFF;
-      border: none;
-      border-radius: 10px;
-      padding: 12px;
-      font-size: 18px;
-      font-weight: bold;
-      cursor: pointer;
-      margin-bottom: 10px;
+
+    .sloka-card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
     }
-    audio {
-      width: 100%;
-      margin-top: 4px;
-    }
+
     .sloka-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
       padding-bottom: 8px;
       border-bottom: 1px dashed var(--border-color);
+      gap: 8px;
+      flex-wrap: wrap;
     }
+
     .sloka-badge {
-      color: var(--accent-color);
-      font-size: 16px;
+      background-color: var(--accent-color);
+      color: #FFFFFF;
+      font-size: 14px;
       font-weight: bold;
+      padding: 4px 12px;
+      border-radius: 20px;
     }
-    .sloka-play-btn {
+
+    .audio-btn {
       background-color: var(--btn-bg);
       color: #FFFFFF;
       border: none;
-      border-radius: 18px;
-      padding: 5px 14px;
+      border-radius: 8px;
+      padding: 8px 14px;
       font-size: 14px;
       font-weight: bold;
       cursor: pointer;
     }
-    .sloka-book {
+
+    .audio-btn.playing {
+      background-color: #B91C1C;
+    }
+
+    .sloka-text {
       font-size: var(--sloka-size);
-      line-height: 1.85;
-      font-weight: bold;
-      margin: 0;
+      line-height: 2.05;
+      white-space: pre-line;
+      font-weight: 500;
     }
-    .pada {
-      display: block;
-      margin-bottom: 4px;
-      word-wrap: break-word;
-      overflow-wrap: break-word;
+
+    .audio-status {
+      font-size: 13px;
+      color: var(--sub-accent);
+      margin-top: 8px;
+      min-height: 18px;
+      font-weight: 600;
     }
-    .namah-line {
-      margin-top: 10px;
-      font-size: var(--sloka-size);
-      font-weight: bold;
-      color: var(--accent-color);
-    }
-    .ending-card {
+
+    .mangalam-card {
       background-color: var(--card-bg);
-      border: 2px solid #E5B94C;
+      border: 2px solid var(--accent-color);
       border-radius: 14px;
-      padding: 18px 14px;
-      margin: 20px 0 10px 0;
+      padding: 18px;
+      margin-top: 20px;
+      margin-bottom: 28px;
       text-align: center;
-      font-size: 19px;
-      line-height: 1.7;
-      font-weight: bold;
-      color: var(--accent-color);
-      box-shadow: 0 3px 10px rgba(0,0,0,0.06);
     }
-    .nav-bottom {
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-      margin-top: 14px;
-    }
-    .nav-bottom button {
-      flex: 1;
-      background-color: var(--card-bg);
-      color: var(--accent-color);
-      border: 1px solid var(--border-color);
-      border-radius: 10px;
-      padding: 12px;
+
+    .mangalam-title {
       font-size: 16px;
       font-weight: bold;
-      cursor: pointer;
+      color: var(--accent-color);
+      margin-bottom: 8px;
+    }
+
+    .mangalam-text {
+      font-size: 18px;
+      font-weight: bold;
+      line-height: 1.8;
+      color: var(--sub-accent);
     }
   </style>
 </head>
 <body>
-
   <div class="top-bar">
     <div class="top-left">
-      <button type="button" class="back-btn" id="backBtn" style="display:none;" onclick="handleBack()">← వెనుకకు</button>
+      <button type="button" id="backBtn" class="back-btn" onclick="handleBack()">← వెనుకకు</button>
       <div>
-        <div class="top-title">శ్రీమన్నారాయణీయం</div>
-        <div class="top-subtitle" id="topSub">మేల్పత్తూర్ నారాయణ భట్టాద్రి</div>
+        <div class="top-title" id="topTitle">శ్రీమన్నారాయణీయం</div>
+        <div class="top-subtitle" id="topSubtitle">హోమ్ పేజీ</div>
       </div>
     </div>
     <div class="controls">
-      <button type="button" class="btn-tool" id="sizeMinus" style="display:none;" onclick="changeSize(-1.5)">A-</button>
-      <button type="button" class="btn-tool" id="sizePlus" style="display:none;" onclick="changeSize(1.5)">A+</button>
-      <button type="button" class="btn-tool" id="darkBtn" onclick="toggleDark()">🌙</button>
+      <button type="button" class="btn-tool" onclick="changeFontSize(-2)" title="అక్షరాలు చిన్నవి">A-</button>
+      <button type="button" class="btn-tool" onclick="changeFontSize(2)" title="అక్షరాలు పెద్దవి">A+</button>
+      <button type="button" class="btn-tool" onclick="toggleDarkMode()" title="డార్క్ మోడ్">🌙</button>
     </div>
   </div>
 
-  <div id="homeScreen">
+  <section id="homeScreen">
     <div class="hero-img-wrap">
-      <img src="1797354449565.png" alt="శ్రీమన్నారాయణీయం - గురువాయూరప్ప స్వామివారు">
+      <img src="1797354449565.png" alt="శ్రీమన్నారాయణీయం" onerror="this.style.display='none'" />
     </div>
-    <div class="launch-card" onclick="openIndex()">
-      <div class="launch-info">
-        <div class="book-icon">📖</div>
-        <div>
-          <div class="launch-title-en">Narayaneeyam</div>
-          <div class="launch-title-te">నారాయణీయం (100 దశకాలు)</div>
-        </div>
-      </div>
-      <button type="button" class="open-btn" id="openIndexBtn" onclick="event.stopPropagation(); openIndex();">Open</button>
-    </div>
-  </div>
-
-  <div id="indexScreen">
-    <div class="index-header">ప్రథమస్కంధ పరిచ్ఛేదః — దశకాల జాబితా</div>
-
-    <div class="dasakam-item" id="openD1" onclick="openDasakam(1)">
+    <div class="launch-card">
       <div>
-        <div class="dasakam-num">దశకం 1 • ప్రథమదశకమ్</div>
-        <div class="dasakam-name">భగవతః స్వరూపం మాహాత్మ్యం</div>
-        <div class="dasakam-chandas">ఛందః – స్రగ్ధరా (10 శ్లోకాలు)</div>
+        <div class="launch-title">Narayaneeyam</div>
+        <div class="launch-sub">ప్రథమ దశకం &amp; ద్వితీయ దశకం (ఆడియోలతో)</div>
       </div>
-      <div class="read-pill">చదవండి ▶</div>
+      <button type="button" id="openBtn" class="open-btn" onclick="showDasakamList()">Open</button>
     </div>
+  </section>
 
-    <div class="dasakam-item" id="openD2" onclick="openDasakam(2)">
-      <div>
-        <div class="dasakam-num">దశకం 2 • ద్వితీయదశకమ్</div>
-        <div class="dasakam-name">రూపమాధుర్యమ్, భక్తిమహత్త్వం</div>
-        <div class="dasakam-chandas">ఛందః – శార్దూల విక్రీడితా (10 శ్లోకాలు)</div>
-      </div>
-      <div class="read-pill">చదవండి ▶</div>
+  <main class="container" id="listScreen">
+    <div class="header-card">
+      <h1 class="dasakam-title">దశకాల జాబితా</h1>
+      <p class="dasakam-subtitle">తెలుగు శ్లోకాలు మరియు శ్లోకాల వారీగా ఆడియోలు</p>
     </div>
-  </div>
+    <div class="dasakam-list" id="dasakamList"></div>
+  </main>
 
-  <div id="dasakam1Screen" class="reading-screen">
-    <div class="container">
-      <div class="card">
-        <div class="skandha-tag">ప్రథమస్కంధ పరిచ్ఛేదః</div>
-        <h1 class="main-heading">1. అథ ప్రథమదశకమ్ – భగవతః స్వరూపం మాహాత్మ్యం</h1>
-        <div class="chandas-heading">(ఛందః – స్రగ్ధరా)</div>
-        <button type="button" class="play-btn" id="mainPlayBtn-1" onclick="toggleFullAudio(1)">▶ పూర్తి దశకం వినండి</button>
-        <audio id="player-1" controls>
-          <source src="Dasaka 1.m4a" type="audio/mp4">
-        </audio>
-      </div>
-
-      <div class="card">
-        <div class="sloka-header">
-          <span class="sloka-badge">శ్లోకం 1</span>
-          <button type="button" class="sloka-play-btn" id="btn-1-1" onclick="playSloka(1, 1)">▶ Play</button>
-        </div>
-        <div class="sloka-book">
-          <span class="pada">సాంద్రానందావబోధాత్మకమనుపమితం కాలదేశావధిభ్యాం</span>
-          <span class="pada">నిర్ముక్తం నిత్యముక్తం నిగమశతసహస్రేణ నిర్భాస్యమానమ్ |</span>
-          <span class="pada">అస్పష్టం దృష్టమాత్రే పునరురు పురుషార్థాత్మకం బ్రహ్మతత్త్వం</span>
-          <span class="pada">తత్తావద్భాతి సాక్షాత్ గురుపవనపురే హంత భాగ్యం జనానామ్ || 1 ||</span>
-        </div>
-        <div class="namah-line">విశ్వస్మై నమః</div>
-      </div>
-
-      <div class="card">
-        <div class="sloka-header">
-          <span class="sloka-badge">శ్లోకం 2</span>
-          <button type="button" class="sloka-play-btn" id="btn-1-2" onclick="playSloka(1, 2)">▶ Play</button>
-        </div>
-        <div class="sloka-book">
-          <span class="pada">ఏవం దుర్లభ్యవస్తున్యపి సులభతయా హస్తలబ్ధే యదన్యత్</span>
-          <span class="pada">తన్వా వాచా ధియా వా భజతి బత జనః(హ) క్షుద్రతైవ స్ఫుటేయమ్ |</span>
-          <span class="pada">ఏతే తావద్వయం తు స్థిరతరమనసా విశ్వపీడాపహత్యై</span>
-          <span class="pada">నిశ్శేషాత్మానమేనం గురుపవనపురాధీశమేవాశ్రయామః || 2 ||</span>
-        </div>
-        <div class="namah-line">విష్ణవే నమః</div>
-      </div>
-
-      <div class="card">
-        <div class="sloka-header">
-          <span class="sloka-badge">శ్లోకం 3</span>
-          <button type="button" class="sloka-play-btn" id="btn-1-3" onclick="playSloka(1, 3)">▶ Play</button>
-        </div>
-        <div class="sloka-book">
-          <span class="pada">సత్త్వం యత్తత్పరాభ్యామ్ అపరికలనతో నిర్మలం తేన తావత్</span>
-          <span class="pada">భూతైర్భూతేంద్రియైస్తే వపురితి బహుశః శ్రూయతే వ్యాసవాక్యమ్ |</span>
-          <span class="pada">తత్-స్వచ్ఛత్వాత్ యదచ్ఛాదితపరసుఖచిద్గర్భ నిర్భాసరూపం</span>
-          <span class="pada">తస్మిన్ ధన్యా రమంతే శ్రుతిమతిమధురే సుగ్రహే విగ్రహే తే || 3 ||</span>
-        </div>
-        <div class="namah-line">వషట్కారాయ నమః</div>
-      </div>
-
-      <div class="card">
-        <div class="sloka-header">
-          <span class="sloka-badge">శ్లోకం 4</span>
-          <button type="button" class="sloka-play-btn" id="btn-1-4" onclick="playSloka(1, 4)">▶ Play</button>
-        </div>
-        <div class="sloka-book">
-          <span class="pada">నిష్కంపే నిత్యపూర్ణే నిరవధిపరమానందపీయూషరూపే</span>
-          <span class="pada">నిర్లీనానేకముక్తావళిసుభగతమే నిర్మలబ్రహ్మసింధౌ |</span>
-          <span class="pada">కల్లోలోల్లాసతుల్యం ఖలు విమలతరం సత్త్వమాహుస్తదాత్మా</span>
-          <span class="pada">కస్మాన్నో నిష్కళస్త్వం సకల ఇతి వచః త్వత్కలాస్వేవ భూమన్ || 4 ||</span>
-        </div>
-        <div class="namah-line">భూతభవ్యభవత్ప్రభవే నమః</div>
-      </div>
-
-      <div class="card">
-        <div class="sloka-header">
-          <span class="sloka-badge">శ్లోకం 5</span>
-          <button type="button" class="sloka-play-btn" id="btn-1-5" onclick="playSloka(1, 5)">▶ Play</button>
-        </div>
-        <div class="sloka-book">
-          <span class="pada">నిర్-వ్యాపారోఽపి నిష్కారణమజ! భజసే యత్-క్రియామీక్షణాఖ్యాం</span>
-          <span class="pada">తేనైవోదేతి లీనా ప్రకృతిరసతికల్పాపి కల్పాదికాలే |</span>
-          <span class="pada">తస్యాస్సంశుద్ధమంశం కమపి తమతిరోధాయకం సత్త్వరూపం</span>
-          <span class="pada">సత్త్వం ధృత్వా దధాసి స్వమహిమవిభవాకుంఠ! వైకుంఠ! రూపమ్ || 5 ||</span>
-        </div>
-        <div class="namah-line">భూతకృతే నమః</div>
-      </div>
-
-      <div class="card">
-        <div class="sloka-header">
-          <span class="sloka-badge">శ్లోకం 6</span>
-          <button type="button" class="sloka-play-btn" id="btn-1-6" onclick="playSloka(1, 6)">▶ Play</button>
-        </div>
-        <div class="sloka-book">
-          <span class="pada">తత్తే ప్రత్యగ్ర ధారాధర లలిత కలాయావలీ కేలికారం</span>
-          <span class="pada">లావణ్యస్యైకసారం సుకృతిజనదృశాం పూర్ణపుణ్యావతారమ్ |</span>
-          <span class="pada">లక్ష్మీనిశ్శంకలీలానిలయనమమృతస్యందసందోహమంతః-</span>
-          <span class="pada">సించత్-సంచింతకానాం వపురనుకలయే మారుతాగారనాథ! || 6 ||</span>
-        </div>
-        <div class="namah-line">భూతభృతే నమః</div>
-      </div>
-
-      <div class="card">
-        <div class="sloka-header">
-          <span class="sloka-badge">శ్లోకం 7</span>
-          <button type="button" class="sloka-play-btn" id="btn-1-7" onclick="playSloka(1, 7)">▶ Play</button>
-        </div>
-        <div class="sloka-book">
-          <span class="pada">కష్టా తే సృష్టిచేష్టా బహుతరభవఖేదావహా జీవభాజామ్</span>
-          <span class="pada">ఇత్యేవం పూర్వమాలోచితమజిత! మయా నైవమద్యాభిజానే |</span>
-          <span class="pada">నోచేజ్జీవాః కథం వా మధురతరమిదం త్వద్వపుశ్చిద్రసార్-ద్రం</span>
-          <span class="pada">నేత్రైః శ్రోత్రైశ్చ పీత్వా పరమరససుధాంభోధిపూరే రమేరన్ || 7 ||</span>
-        </div>
-        <div class="namah-line">భావాయ నమః</div>
-      </div>
-
-      <div class="card">
-        <div class="sloka-header">
-          <span class="sloka-badge">శ్లోకం 8</span>
-          <button type="button" class="sloka-play-btn" id="btn-1-8" onclick="playSloka(1, 8)">▶ Play</button>
-        </div>
-        <div class="sloka-book">
-          <span class="pada">నమ్రాణాం సన్నిధత్తే సతతమపి పురస్తైరనభ్యర్థితానపి</span>
-          <span class="pada">అర్థాన్ కామానజస్రం వితరతి పరమానందసాంద్రాం గతిం చ |</span>
-          <span class="pada">ఇత్థం నిశ్శేషలభ్యో నిరవధికఫలః పారిజాతో హరే! త్వం</span>
-          <span class="pada">క్షుద్రం తం శక్రవాటీద్రుమమభిలషతి వ్యర్థమర్థివ్రజోఽయమ్ || 8 ||</span>
-        </div>
-        <div class="namah-line">భూతాత్మనే నమః</div>
-      </div>
-
-      <div class="card">
-        <div class="sloka-header">
-          <span class="sloka-badge">శ్లోకం 9</span>
-          <button type="button" class="sloka-play-btn" id="btn-1-9" onclick="playSloka(1, 9)">▶ Play</button>
-        </div>
-        <div class="sloka-book">
-          <span class="pada">కారుణ్యాత్కామమన్యం దదతి ఖలు పరే స్వాత్మదస్త్వం విశేషాత్</span>
-          <span class="pada">ఐశ్వర్యాదీశతేఽన్యే జగతి పరజనే స్వాత్మనో పీశ్వరస్త్వమ్ |</span>
-          <span class="pada">త్వయ్యుచ్చైరారమంతి ప్రతిపదమధురే చేతనాః స్ఫీతభాగ్యాః</span>
-          <span class="pada">త్వం చాత్మారామ ఏవేత్యతులగుణగణాధార! శౌరే! నమస్తే || 9 ||</span>
-        </div>
-        <div class="namah-line">భూతభావనాయ నమః</div>
-      </div>
-
-      <div class="card">
-        <div class="sloka-header">
-          <span class="sloka-badge">శ్లోకం 10</span>
-          <button type="button" class="sloka-play-btn" id="btn-1-10" onclick="playSloka(1, 10)">▶ Play</button>
-        </div>
-        <div class="sloka-book">
-          <span class="pada">ఐశ్వర్యం శంకరాదీశ్వరవినియమనం విశ్వతేజోహరాణాం</span>
-          <span class="pada">తేజస్సంహారి వీర్యం విమలమపి యశో నిస్పృహైశ్చోపగీతమ్ |</span>
-          <span class="pada">అంగాసంగా సదా శ్రీరఖిలవిదసి న క్వాపి తే సంగవార్తా</span>
-          <span class="pada">తద్వాతాగారవాసిన్! మురహర! భగవచ్ఛబ్దముఖ్యాశ్రయోసి || 10 ||</span>
-        </div>
-        <div class="namah-line">పూతాత్మనే నమః</div>
-      </div>
-
-      <div class="ending-card">
+  <main class="container" id="detailScreen">
+    <div class="header-card">
+      <h1 class="dasakam-title" id="detailTitle"></h1>
+      <p class="dasakam-subtitle" id="detailSubtitle"></p>
+    </div>
+    <div id="slokasContainer"></div>
+    <div class="mangalam-card">
+      <div class="mangalam-title">మంగళ వాక్యం</div>
+      <div class="mangalam-text">
         గోపికా జీవన స్మరణం గోవిందా గోవిందా నారాయణ అఖిల గురో భగవన్ నమస్తే
       </div>
-
-      <div class="nav-bottom">
-        <button type="button" id="d1ToIndex" onclick="openIndex()">☰ దశకాల జాబితా</button>
-        <button type="button" id="d1ToD2" onclick="openDasakam(2)">2వ దశకం →</button>
-      </div>
     </div>
-  </div>
+  </main>
 
-  <div id="dasakam2Screen" class="reading-screen">
-    <div class="container">
-      <div class="card">
-        <div class="skandha-tag">ప్రథమస్కంధ పరిచ్ఛేదః</div>
-        <h1 class="main-heading">2. అథ ద్వితీయదశకమ్ – రూపమాధుర్యమ్, భక్తిమహత్త్వం</h1>
-        <div class="chandas-heading">(ఛందః – శార్దూల విక్రీడితా)</div>
-        <button type="button" class="play-btn" id="mainPlayBtn-2" onclick="toggleFullAudio(2)">▶ వరుసగా 1 నుండి 10 శ్లోకాలు వినండి</button>
-        <audio id="player-2" controls>
-          <source src="D2.m4a" type="audio/mp4">
-        </audio>
-        <audio id="slokaAudio-2" style="display:none;"></audio>
-      </div>
+  <audio id="audioPlayer" preload="none"></audio>
 
-      <div class="card">
-        <div class="sloka-header">
-          <span class="sloka-badge">శ్లోకం 1</span>
-          <button type="button" class="sloka-play-btn" id="btn-2-1" onclick="playSloka(2, 1)">▶ Play</button>
-        </div>
-        <div class="sloka-book">
-          <span class="pada">సూర్యస్పర్ధికిరీటమూర్ధ్వతిలక ప్రోద్భాసిఫాలాంతరం</span>
-          <span class="pada">కారుణ్యాకులనేత్రమార్ద్రహసితోల్లాసం సునాసాపుటమ్ |</span>
-          <span class="pada">గండోద్యన్మకరాభకుండలయుగం కంఠోజ్జ్వలత్కౌస్తుభం</span>
-          <span class="pada">త్వద్రూపం వనమాల్యహారపటలశ్రీవత్సదీప్రం భజే || 1 ||</span>
-        </div>
-        <div class="namah-line">పరమాత్మనే నమః</div>
-      </div>
+  <script>
+    const MANGALAM_TEXT = "గోపికా జీవన స్మరణం గోవిందా గోవిందా నారాయణ అఖిల గురో భగవన్ నమస్తే";
 
-      <div class="card">
-        <div class="sloka-header">
-          <span class="sloka-badge">శ్లోకం 2</span>
-          <butt
+    const NARAYANEEYAM_DATA = [
+      {
+        id: 1,
+        name: "ప్రథమ దశకం - 1వ దశకం",
+        subtitle: "సాంద్రానందావబోధాత్మకం • శ్లోకాలు 1 - 10",
+        slokas: [
+          {
+            num: 1,
+            text: `సాంద్రానందావబోధాత్మకమనుపమితం కాలదేశావధిభ్యాం
+నిర్ముక్తం నిత్యముక్తం నిగమశతసహస్రేణ నిర్భాస్యమానమ్ |
+అస్పష్టం దృష్టమాత్రే పునరురుపురుషార్థాత్మకం బ్రహ్మతత్త్వం
+తత్తావద్భాతి సాక్షాన్నను కిము భవతాం భాతి తస్మై నమస్తే ||`
+          },
+          {
+            num: 2,
+            text: `నిఃస్త్రైగుణ్యే పథి విచరతం కో విధిః కో నిషేధః
+కిం తత్తత్త్వం కిమపి న పరం కేవలం జ్ఞానమూర్తిః |
+ఏవం బ్రహ్మణ్యఖండే స్వయమనిశమపి బ్రహ్మరూపేణ భాంతే
+త్వద్దీక్షా దిశ్యతే వా తదపి న హి తథా చేత్యహం క్లిష్టచేతాః ||`
+          },
+          {
+            num: 3,
+            text: `జన్మస్తెమాయాగుణేభ్యో యదపి ఖలు పరం తత్తథాప్యర్థవృత్త్యా
+సత్త్వం శుద్ధం విధత్తే ప్రతిఘటితమలం బ్రహ్మ సౌఖ్యం చ తేన |
+ఇత్థం వ్యక్తం గరిష్ఠే త్వయి నిహితమనఃసాధకేఽపి ప్రసీదన్
+సంశుద్ధాంతర్విభాంతం విశదయసి పరం వ్యోమరూపం విభో త్వమ్ ||`
+          },
+          {
+            num: 4,
+            text: `కిం వా కైర్వా పదాభిః పరమఫలగిరాం భాషణాద్యాసమృద్ధైః
+హంత ప్రోక్తాని కర్మణ్యపి ఖలు దురితఘ్నైకతాత్పర్యవాణి |
+త్వన్నామవ్యగ్రచిత్తస్య హి కృపణజనస్యాల్పపుణ్యస్య జంతోః
+భూయో భూయో నమస్కారవిధిషు భవతా దాసతా వేవ దిష్టా ||`
+          },
+          {
+            num: 5,
+            text: `తాదృక్ప్రేమాస్పదత్వం దయితదుహితృస్వప్నదృశ్యత్వమాత్రాత్
+ఆప్తం పుణ్యాతిరేకాదఖిలశ్రుతిభిర్గీయమానానుభావమ్ |
+ఆరాధ్యం త్వత్పదాంభోజయుగలమపి తం నౌమి సద్యః ప్రసన్నం
+నిర్విఘ్నేనైవ యేన ప్రవిశతి హృదయే వాసనా వాసుదేవః ||`
+          },
+          {
+            num: 6,
+            text: `నైర్మల్యం చిత్తవృత్తేరధికతరశుభోద్రేకతా వా త్వదంతః
+ప్రేమప్రాప్తిః పరా వా త్వదనుభవతతిర్నైకధా జాయతే వా |
+ఏవందివ్యానుభావాన్ప్రతిపదమధికం ప్రాప్య హృష్యామి నిత్యం
+త్వత్పాదాంభోజసేవాభరణమమలినం మానసం మే కురుష్వ ||`
+          },
+          {
+            num: 7,
+            text: `అజ్ఞాత్వా తే మహత్త్వం యదిహ నిగదితం విశ్వకర్మాదికం వా
+తత్తత్క్షంతవ్యమీశ ప్రకృతిజడధియాం కల్పదోషోఽయమేవ |
+కిం త్వేతత్ప్రార్థయే త్వామహమఖిలగురో భక్తలోకైకబంధో
+త్వద్దేహోద్దేశమాత్రం ప్రతి కరుణతయాఽఽవిర్భవేర్మే కదాచిత్ ||`
+          },
+          {
+            num: 8,
+            text: `ఆయుర్వాయుర్బలం చ స్వజనపరివృతిర్విత్తమాద్యం చ సర్వం
+శ్రేయో యత్కించ లోకే వరమఖిలమిదం త్వద్వశం నాథ విశ్వమ్ |
+తస్మాత్త్వం త్వత్పరత్వం ప్రణతజనపరో రక్షణాయాశ్రయేయం
+త్వత్పాదాంభోజపోతం భవజలధితరావాలంబనాశాయ విష్ణో ||`
+          },
+          {
+            num: 9,
+            text: `కల్లోలోల్లాసపుణ్యామృతజలధిభరైః ప్లావయన్భక్తలోకాన్
+ఆనందస్యాందరూపైరపరిమితసుఖైర్మాధవ త్వం ప్రసీద |
+మా భూత్క్లేశోఽపి కశ్చిద్భవదనుభజనే మేఽస్తు నిత్యం ప్రసాదః
+సద్యో ముక్తిప్రదాతృత్వమపి తవ విభో సంశ్రయేఽహం మురారే ||`
+          },
+          {
+            num: 10,
+            text: `అగ్రాహ్యం శబ్దజాతైరపి తదపి సదా గీయమానం మునీంద్రైః
+స్వచ్ఛం నిస్సీమసౌఖ్యం నిఖిలగుణగణాధారమాధారహీనమ్ |
+భక్తానాం కామవర్షిద్యుమణిమధికృతం త్వాం భజే దేవదేవ
+త్వద్భక్తానాం చ దాసో భవతు మమ సదా జన్మజన్మాంతరేషు ||`
+          }
+        ]
+      },
+      {
+        id: 2,
+        name: "ద్వితీయ దశకం - 2వ దశకం",
+        subtitle: "భగవద్రూపవర్ణనం • శ్లోకాలు 1 - 10",
+        slokas: [
+          {
+            num: 1,
+            text: `కాయేన వాచా మనసేంద్రియైర్వా
+బుద్ధ్యాత్మనా వా ప్రకృతేః స్వభావాత్ |
+కరోమి యద్యత్సకలం పరస్మై
+నారాయణాయేతి సమర్పయామి ||`
+          },
+          {
+            num: 2,
+            text: `ఆకాశవత్తద్విభుమవ్యయం చ
+నిర్లేపమవ్యక్తమనంతపారమ్ |
+నిరంజనం నిత్యసుఖైకరూపం
+భజామి తత్త్వం హృది సన్నిధాయ ||`
+          },
+          {
+            num: 3,
+            text: `సత్త్వం రజస్తమ ఇతి త్రిగుణాః ప్రకృత్యాః
+తేషు స్థితా జగదిదం సకలం సృజంతి |
+సత్త్వేన విష్ణురజసా సృజతి ప్రజాపతిః
+రుద్రస్తమసా సంహరతి భువనత్రయమ్ ||`
+          },
+          {
+            num: 4,
+            text: `నీలాంబుదశ్యామలకోమలాంగం
+సీతాసమారోపితవామభాగమ్ |
+పాణౌ మహాసాయకచారుచాపం
+నమామి రామం రఘువంశనాథమ్ ||`
+          },
+          {
+            num: 5,
+            text: `కస్తూరీతిలకం లలాటఫలకే వక్షఃస్థలే కౌస్తుభం
+నాసాగ్రే నవమౌక్తికం కరతలే వేణుం కరే కంకణమ్ |
+సర్వాంగే హరిచందనం చ సులలితం కంఠే చ ముక్తావళీం
+గోపస్త్రీపరివేష్టితో విజయతే గోపాలచూడామణిః ||`
+          },
+          {
+            num: 6,
+            text: `కిరీటహారకేయూరకటకాంగదనూపురైః |
+భ్రాజమానం సదా వందే దేవకీనందనం హరిమ్ ||`
+          },
+          {
+            num: 7,
+            text: `పీతాంబరం కరవిరాజితశంఖచక్ర-
+కౌమోదకీసరసిజం కరుణాసముద్రమ్ |
+రాధాసహాయమతిసుందరమందహాసం
+వాతాశనాదిశమనం ప్రణమామి కృష్ణమ్ ||`
+          },
+          {
+            num: 8,
+            text: `కరుణావరుణాలయం పాలయ మాం భవసాగరపాతభయాత్
+హరిణేక్షణపల్లవపాదయుగం శరణం శరణం తవ దేవ విభో ||`
+          },
+          {
+            num: 9,
+            text: `యా నిశా సర్వభూతానాం తస్యాం జాగర్తి సంయమీ |
+యస్యాం జాగ్రతి భూతాని సా నిశా పశ్యతో మునేః ||`
+          },
+          {
+            num: 10,
+            text: `అనన్యచింతయంతో మాం యే జనాః పర్యుపాసతే |
+తేషాం నిత్యాభియుక్తానాం యోగక్షేమం వహామ్యహమ్ ||`
+          }
+        ]
+      }
+    ];
+
+    let currentView = "home";
+    let currentDasakamId = null;
+    let activeAudioBtn = null;
+    let activeStatusEl = null;
+    const audioPlayer = document.getElementById("audioPlayer");
+
+    function getAudioCandidates(dasakamId, slokaNum) {
+      if (dasakamId === 1) {
+        return [
+          `D1(${slokaNum}s).m4a`,
+          `D1(${slokaNum}).m4a`,
+          `Dasaka 1.m4a`,
+          `D1.m4a`
+        ];
+      }
+      if (dasakamId === 2) {
+        return [
+          `D2(${slokaNum}s).m4a`,
+          `D2(${slokaNum}).m4a`,
+          `D2.m4a`
+        ];
+      }
+      return [];
+    }
+
+    function updateTopBar() {
+      const topTitle = document.getElementById("topTitle");
+      const topSubtitle = document.getElementById("topSubtitle");
+      if (currentView === "home") {
+        topTitle.textContent = "శ్రీమన్నారాయణీయం";
+        topSubtitle.textContent = "హోమ్ పేజీ";
+      } else if (currentView === "list") {
+        topTitle.textContent = "దశకాల జాబితా";
+        topSubtitle.textContent = "1వ & 2వ దశకాలు";
+      } else if (currentView === "detail") {
+        const d = NARAYANEEYAM_DATA.find(item => item.id === currentDasakamId);
+        topTitle.textContent = d ? d.name : "దశకం";
+        topSubtitle.textContent = "శ్లోకాలు & ఆడియోలు";
+      }
+    }
+
+    function stopCurrentAudio() {
+      audioPlayer.pause();
+      audioPlayer.removeAttribute("src");
+      if (activeAudioBtn) {
+        activeAudioBtn.textContent = "▶ ఆడియో";
+        activeAudioBtn.classList.remove("playing");
+        activeAudioBtn = null;
+      }
+      if (activeStatusEl) {
+        activeStatusEl.textContent = "";
+        activeStatusEl = null;
+      }
+    }
+
+    function showHome() {
+      stopCurrentAudio();
+      currentView = "home";
+      document.getElementById("homeScreen").style.display = "flex";
+      document.getElementById("listScreen").style.display = "none";
+      document.getElementById("detailScreen").style.display = "none";
+      updateTopBar();
+      window.scrollTo(0, 0);
+    }
+
+    function showDasakamList() {
+      stopCurrentAudio();
+      currentView = "list";
+      document.getElementById("homeScreen").style.display = "none";
+      document.getElementById("listScreen").style.display = "block";
+      document.getElementById("detailScreen").style.display = "none";
+
+      const listEl = document.getElementById("dasakamList");
+      listEl.innerHTML = "";
+      NARAYANEEYAM_DATA.forEach(d => {
+        const card = document.createElement("div");
+        card.className = "dasakam-item";
+        card.onclick = () => openDasakam(d.id);
+        card.innerHTML = `
+          <div>
+            <div class="dasakam-item-title">${d.name}</div>
+            <div class="dasakam-item-sub">${d.subtitle}</div>
+          </div>
+          <div class="dasakam-arrow">→</div>
+        `;
+        listEl.appendChild(card);
+      });
+
+      updateTopBar();
+      window.scrollTo(0, 0);
+    }
+
+    function openDasakam(id) {
+      stopCurrentAudio();
+      currentView = "detail";
+      currentDasakamId = id;
+      const d = NARAYANEEYAM_DATA.find(item => item.id === id);
+      if (!d) return;
+
+      document.getElementById("homeScreen").style.display = "none";
+      document.getElementById("listScreen").style.display = "none";
+      document.getElementById("detailScreen").style.display = "block";
+
+      document.getElementById("detailTitle").textContent = d.name;
+      document.getElementById("detailSubtitle").textContent = d.subtitle;
+
+      const container = document.getElementById("slokasContainer");
+      container.innerHTML = "";
+
+      d.slokas.forEach(s => {
+        const card = document.createElement("div");
+        card.className = "sloka-card";
+        const statusId = `status-${d.id}-${s.num}`;
+
+        card.innerHTML = `
+          <div class="sloka-header">
+            <span class="sloka-badge">శ్లోకం ${s.num}</span>
+            <button type="button" class="audio-btn" onclick="toggleAudio(${d.id}, ${s.num}, this, '${statusId}')">▶ ఆడియో</button>
+          </div>
+          <div class="sloka-text">${s.text}</div>
+          <div class="audio-status" id="${statusId}"></div>
+        `;
+        container.appendChild(card);
+      });
+
+      updateTopBar();
+      window.scrollTo(0, 0);
+    }
+
+    function handleBack() {
+      if (currentView === "detail") {
+        showDasakamList();
+      } else if (currentView === "list") {
+        showHome();
+      } else {
+        showDasakamList();
+      }
+    }
+
+    function toggleAudio(dasakamId, slokaNum, btn, statusId) {
+      const statusEl = document.getElementById(statusId);
+
+      if (activeAudioBtn === btn && !audioPlayer.paused) {
+        stopCurrentAudio();
+        return;
+      }
+
+      stopCurrentAudio();
+
+      const candidates = getAudioCandidates(dasakamId, slokaNum);
+      let idx = 0;
+
+      btn.textContent = "■ ఆపు";
+      btn.classList.add("playing");
+      activeAudioBtn = btn;
+      activeStatusEl = statusEl;
+
+      function tryNext() {
+        if (idx >= candidates.length) {
+          if (statusEl) {
+            statusEl.textContent = "ఈ శ్లోకం ఆడియో ఫైల్ అందుబాటులో లేదు.";
+          }
+          stopCurrentAudio();
+          return;
+        }
+        const file = candidates[idx++];
+        if (statusEl) {
+          statusEl.textContent = `లోడ్ అవుతోంది: ${file}`;
+        }
+        audioPlayer.src = encodeURI(file);
+        audioPlayer.play().then(() => {
+          if (statusEl) {
+            statusEl.textContent = `ప్లే అవుతోంది: ${file}`;
+          }
+        }).catch(() => {
+          tryNext();
+        });
+      }
+
+      audioPlayer.onerror = () => {
+        tryNext();
+      };
+
+      audioPlayer.onended = () => {
+        stopCurrentAudio();
+      };
+
+      tryNext();
+    }
+
+    function changeFontSize(delta) {
+      const root = document.documentElement;
+      const current = parseInt(getComputedStyle(root).getPropertyValue("--sloka-size"), 10) || 19;
+      const next = Math.min(30, Math.max(15, current + delta));
+      root.style.setProperty("--sloka-size", `${next}px`);
+    }
+
+    function toggleDarkMode() {
+      document.body.classList.toggle("dark-mode");
+    }
+
+    updateTopBar();
+  </script>
+</body>
+</html>
